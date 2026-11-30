@@ -6,9 +6,9 @@ The restaurant's pages are still online: [Facebook](https://www.facebook.com/gho
 
 Since September 2026 I have been rebuilding it as a delivery platform for restaurants, shops and service businesses, with a coding agent (Claude Code) and my own agent tooling. It is in development and not launched. I build it in my own time; if it launches, a local partner runs operations and I stay the owner and engineer. The new code is private; I walk through it on request.
 
-[![21 second demo](media/demo.gif)](media/brag.mp4)
+[![21 second demo](media/demo.gif)](https://mkhinini-motaz.github.io/ghostchef/#demo)
 
-*The 21 s demo (click the preview for the mp4).*
+*The 21 s demo. Click the preview to play it, or watch [all the films](https://mkhinini-motaz.github.io/ghostchef/).*
 
 ## Timeline
 
@@ -171,9 +171,9 @@ My own tooling around it:
 
 ## Videos
 
-- [21 s demo](media/brag.mp4)
-- Order film, 84 s: [English](media/ghostchef-order-film-en.mp4), [French](media/ghostchef-order-film-fr.mp4), [Arabic](media/ghostchef-order-film-ar.mp4)
-- Cartoon film, 106 s: [English](media/ghostchef-cartoon-en.mp4), [French](media/ghostchef-cartoon-fr.mp4), [Arabic](media/ghostchef-cartoon-ar.mp4)
+- [21 s demo](https://mkhinini-motaz.github.io/ghostchef/#demo)
+- Order film, 84 s: [English](https://mkhinini-motaz.github.io/ghostchef/#order-en), [French](https://mkhinini-motaz.github.io/ghostchef/#order-fr), [Arabic](https://mkhinini-motaz.github.io/ghostchef/#order-ar)
+- Cartoon film, 106 s: [English](https://mkhinini-motaz.github.io/ghostchef/#cartoon-en), [French](https://mkhinini-motaz.github.io/ghostchef/#cartoon-fr), [Arabic](https://mkhinini-motaz.github.io/ghostchef/#cartoon-ar)
 
 The films show the planned launch in M'saken, which a local partner would run; the platform is not live yet.
 
