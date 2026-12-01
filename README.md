@@ -167,6 +167,7 @@ My own tooling around it:
 - custom subagents: a `worker` agent ([public](https://github.com/mkhinini-motaz/claude-code-session-toolkit/tree/main/worker-agent)) and ten business-advisor agents ([public as founder-advisors](https://github.com/mkhinini-motaz/founder-advisors));
 - hooks: a git guard, docs-size limits, and state restore after context compaction;
 - command-line tools, written by Claude Code: a token-usage report from session transcripts, cost per subagent, a docs-size checker, a dev-server reaper (public in [claude-code-session-toolkit](https://github.com/mkhinini-motaz/claude-code-session-toolkit));
+- a harness audit that reads the session transcripts, proposes changes to the rules and tools, and re-measures each one about two weeks later ([public](https://github.com/mkhinini-motaz/claude-code-session-toolkit/tree/main/skills/harness-audit));
 - an eval suite for the advisor agents: each gets a question set, a judge model checks every answer against a checklist, with a no-advisor baseline and repeated trials.
 
 ## Videos
