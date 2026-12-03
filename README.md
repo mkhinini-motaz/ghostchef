@@ -124,7 +124,7 @@ I turned the method into a public Claude Code skill: [simulate](https://github.c
   - ordering in one zone or everywhere, now or on a schedule;
   - each loyalty rule, and the City sections per zone;
   - over 100 limits, such as how long a rider has to accept an offer.
-- **Tests:** 364 test files in the API and 366 across the four React Native apps (114 customer, 81 merchant, 62 rider, 109 admin). The three web apps have none yet.
+- **Tests:** 9,733 automated tests: 4,879 in the API, 4,561 across the four React Native apps (1,600 customer, 1,031 merchant, 495 rider, 1,435 admin), 168 for the realtime server, 110 for the simulator and 15 end-to-end tests in the three web apps.
 - **Quality gates:** PHPStan with a baseline, GitHub Actions, and a secret-scan workflow in each repository.
 
 ## Screens
@@ -186,10 +186,10 @@ Links: [LinkedIn](https://www.linkedin.com/in/moatez-mkhinini) and [GitHub](http
 
 ## How these numbers were measured
 
-Test files on 17 November 2026, everything else on 21 November 2026, in the private repositories. Commits are counted up to 20 November 2026.
+Tests on 3 December 2026, everything else on 21 November 2026, in the private repositories. Commits are counted up to 20 November 2026.
 
 - Commits per year: `git log --format=%ad --date=format:%Y` per repository, summed. Agent-assisted: `git log --since=2026-09-06 --format=%B | grep -c '^Co-Authored-By: Claude'`, summed over the ten repositories (4,228 of 4,434). The chart is the running total per month of the same `git log`.
-- Test files: `git ls-files` counts per repository, the same day. A stricter filename pattern gives 360 for the API and 368 for the apps, so both are about right.
+- Tests, on each repository's `develop` branch: the API's from `phpunit --list-tests`, with each data set counted (listed, not run that day); the phone apps', the realtime server's and the simulator's from a full Jest or `node --test` run, all passing; the web apps' from `playwright test --list`.
 - Roles and permissions: `Admin::ROLES` (15), the permission names in the API's `Permission` class (63) and the shop-user roles (5). Shop kinds: `Shop::CATEGORIES` (18) and `SERVICE_CATEGORIES` (8). Admin limits: 124 entries in the platform settings catalogue.
 - Locales: the five `*.json` files in the API's `resources/lang` and the customer app's `src/i18n`.
 - Simulator: scripts counted by loading `scenarios.mjs` and `fraud.mjs` in Node; the town from the zone table in the simulator's README; the smoke run from its `summary.md`. Walks: `ls ghost-infra/emu/walks/*.md | wc -l` (25).
