@@ -18,7 +18,7 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 - **2024 to 2025: pause.** There are no commits in these two years.
 - **Sep 2026: rebuild with a coding agent.** Same product, new foundations, four React Native apps, an admin web app and an infrastructure repo.
 
-![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 4,434 more from 6 September 2026, 4,228 of them with Claude Code, for 5,721 in total by 20 November 2026](media/commits-over-time.svg)
+![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 6,311 more from 6 September 2026, 6,105 of them with Claude Code, for 7,598 in total by 3 December 2026](media/commits-over-time.svg)
 
 <details>
 <summary>Commits per year as a table</summary>
@@ -31,11 +31,11 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 | 2022 | 251 | 0 |
 | 2023 | 359 | 0 |
 | 2024 to 2025 | 0 | 0 |
-| 2026 (6 Sep to 20 Nov) | about 200 without the trailer | 4,228 |
+| 2026 (6 Sep to 3 Dec) | 206 without the trailer | 6,105 |
 
 </details>
 
-Totals: about 1,300 commits by hand, 4,434 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
+Totals: about 1,300 commits by hand, 6,311 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
 
 ## What I own end to end
 
@@ -86,7 +86,13 @@ Four sides use it: customers, shops, riders and the operations team. Each has a 
 **Across the platform**
 - Every order is paid in cash, by design. Amounts are stored in millimes and the prices in force are stamped on each order.
 - Privacy consent per version of the notice, account deletion, and accessibility checks against RGAA 4.1.2, the French accessibility standard.
-- A local guide called City (places, notices, a marketplace, lost and found), built in parts and not finished.
+- A local guide called City, built in parts. Each part has a switch per zone that starts off:
+  - places, notices, a marketplace, and lost and found;
+  - licensed taxi booking, with drivers on a role in the rider app;
+  - event tickets sold at shop counters, with signed QR codes;
+  - scheduled house visits with dated photo reports, for families who live abroad;
+  - urgent help (breakdown, tow, locksmith) that only checked pros answer;
+  - seven seasonal modules, such as back to school and the olive harvest.
 
 ## Architecture
 
@@ -186,9 +192,9 @@ Links: [LinkedIn](https://www.linkedin.com/in/moatez-mkhinini) and [GitHub](http
 
 ## How these numbers were measured
 
-Tests on 3 December 2026, everything else on 21 November 2026, in the private repositories. Commits are counted up to 20 November 2026.
+Tests on 3 December 2026, everything else on 21 November 2026, in the private repositories. Commits are counted up to 3 December 2026.
 
-- Commits per year: `git log --format=%ad --date=format:%Y` per repository, summed. Agent-assisted: `git log --since=2026-09-06 --format=%B | grep -c '^Co-Authored-By: Claude'`, summed over the ten repositories (4,228 of 4,434). The chart is the running total per month of the same `git log`.
+- Commits per year: `git log --format=%ad --date=format:%Y` per repository, summed. Agent-assisted: `git log --since=2026-09-06 --format=%B | grep -c '^Co-Authored-By: Claude'`, summed over the ten repositories (6,105 of 6,311). The chart is the running total per month of the same `git log`.
 - Tests, on each repository's `develop` branch: the API's from `phpunit --list-tests`, with each data set counted (listed, not run that day); the phone apps', the realtime server's and the simulator's from a full Jest or `node --test` run, all passing; the web apps' from `playwright test --list`.
 - Roles and permissions: `Admin::ROLES` (15), the permission names in the API's `Permission` class (63) and the shop-user roles (5). Shop kinds: `Shop::CATEGORIES` (18) and `SERVICE_CATEGORIES` (8). Admin limits: 124 entries in the platform settings catalogue.
 - Locales: the five `*.json` files in the API's `resources/lang` and the customer app's `src/i18n`.
