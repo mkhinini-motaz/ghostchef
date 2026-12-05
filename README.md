@@ -4,7 +4,7 @@ GhostChef is a food-ordering platform I started in 2019 and have owned ever sinc
 
 The restaurant's pages are still online: [Facebook](https://www.facebook.com/ghostchef.tn) with 5.3K followers, [Instagram](https://www.instagram.com/ghostchef.tn/), and [Google Maps](https://maps.google.com/?cid=8810174624179311072) with 4.5 stars from 12 reviews, now marked as permanently closed.
 
-Since September 2026 I have been rebuilding it as a delivery platform for restaurants, shops and service businesses, with a coding agent (Claude Code) and my own agent tooling. It is in development and not launched. I build it in my own time; if it launches, a local partner runs operations and I stay the owner and engineer. The new code is private; I walk through it on request.
+Since September 2026 I have been rebuilding it as a delivery platform for restaurants, shops and service businesses, with a coding agent (Claude Code) and my own agent tooling. It is in development and not launched. I build it in my own time; if it launches, a local partner runs operations and I stay the owner and engineer. The new code is private.
 
 [![21 second demo](media/demo.gif)](https://mkhinini-motaz.github.io/ghostchef/#demo)
 
@@ -186,7 +186,7 @@ The films show the planned launch in M'saken, which a local partner would run; t
 
 ## Status
 
-In development, not launched. The code is private; a walkthrough is available on request.
+In development, not launched. The code is private.
 
 Links: [LinkedIn](https://www.linkedin.com/in/moatez-mkhinini) and [GitHub](https://github.com/mkhinini-motaz).
 
