@@ -18,7 +18,7 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 - **2024 to 2025: pause.** There are no commits in these two years.
 - **Sep 2026: rebuild with a coding agent.** Same product, new foundations, four React Native apps, an admin web app and an infrastructure repo.
 
-![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 6,311 more from 6 September 2026, 6,105 of them with Claude Code, for 7,598 in total by 3 December 2026](media/commits-over-time.svg)
+![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 7,296 more from 6 September 2026, 7,070 of them with Claude Code, for 8,583 in total by 22 December 2026](media/commits-over-time.svg)
 
 <details>
 <summary>Commits per year as a table</summary>
@@ -31,11 +31,11 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 | 2022 | 251 | 0 |
 | 2023 | 359 | 0 |
 | 2024 to 2025 | 0 | 0 |
-| 2026 (6 Sep to 3 Dec) | 206 without the trailer | 6,105 |
+| 2026 (6 Sep to 22 Dec) | 226 without the trailer | 7,070 |
 
 </details>
 
-Totals: about 1,300 commits by hand, 6,311 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
+Totals: about 1,300 commits by hand, 7,296 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
 
 ## What I own end to end
 
@@ -111,7 +111,7 @@ They run against the real API, queue worker, scheduler and realtime server, in a
 A checker watches every run and writes a report: what broke, response times per endpoint, and a night report per zone. A real finding becomes a failing API test first, then the fix. Every feature's spec names its simulator change, or says why it needs none.
 
 - **The town:** 6 zones drawn from real town boundaries, 50 shops with real-style menus and opening hours, 72 riders and 890 customers.
-- **Scripts:** 45 order scripts, 105 world events and 16 abuse cases. Examples: a double-tapped checkout, a rider who ignores an offer, a promo code used twice, nobody at the door.
+- **Scripts:** 48 order scripts, 379 world events and 20 abuse cases. Examples: a double-tapped checkout, a rider who ignores an offer, a promo code used twice, nobody at the door.
 - **Modes:** a smoke run of every script, busy evenings, a played week, a 45-minute load test at 300 orders an hour, and chaos runs that restart Redis, the realtime server, the queue and the API.
 - **Checks during the run:** order states only move forward, a shop never sees a customer's phone number, each zone charges its own fee, a closed zone takes no order.
 - **Checks after the run:** nothing is stuck, every app shows the same status and total, cash and points balances add up, and every refusal message exists in all five languages.
@@ -130,8 +130,17 @@ I turned the method into a public Claude Code skill: [simulate](https://github.c
   - ordering in one zone or everywhere, now or on a schedule;
   - each loyalty rule, and the City sections per zone;
   - over 100 limits, such as how long a rider has to accept an offer.
-- **Tests:** 9,733 automated tests: 4,879 in the API, 4,561 across the four React Native apps (1,600 customer, 1,031 merchant, 495 rider, 1,435 admin), 168 for the realtime server, 110 for the simulator and 15 end-to-end tests in the three web apps.
-- **Quality gates:** PHPStan with a baseline, GitHub Actions, and a secret-scan workflow in each repository.
+- **Tests:** 11,069 automated tests: 5,544 in the API, 5,211 across the four React Native apps (1,844 customer, 1,186 merchant, 572 rider, 1,609 admin), 168 for the realtime server, 131 for the simulator and 15 end-to-end tests in the three web apps.
+- **Quality gates:** a pre-push hook runs the secret scan, the dependency audit, the unit tests and PHPStan (with a baseline) on the commit being pushed. A release also builds, scans and tests the container images. All of it runs on my own machine, not on GitHub Actions.
+
+## Checking money, security and accessibility
+
+- **Money paths.** In December 2026 I had every money path traced through the API, the seven apps and the simulator: what goes in, what is calculated, what is shown. It found real bugs, now fixed with tests: a payout checked what a shop was owed before it locked the shop, and some forms read "12abc" as 12 dinars.
+- **Mutation testing.** [Infection](https://infection.github.io/) breaks the money code on purpose, one small change at a time, to see whether a test notices. It covers 48 files. On the order-pricing file, the share of caught changes went from 77% to 91%.
+- **Coverage.** 89.5% of the API's lines and 99.4% of the realtime server's. The phone apps are at 25 to 39%: their rules are tested much more than their screens.
+- **Fuzzing and scans.** [Schemathesis](https://schemathesis.readthedocs.io/) sends generated requests to every documented endpoint, [OWASP ZAP](https://www.zaproxy.org/) scans the web apps and the API, and [Trivy](https://trivy.dev/) scans each release image. What they found in the code and in my own images was fixed, and each scan is a command that fails on a new finding.
+- **Load.** The release images, under production's memory limits, took 621 orders with 111 open at once. 95% of checkouts answered within 86 ms.
+- **Accessibility.** An audit against RGAA 4.1.2 led to fixes in all seven apps, such as keyboard access to table rows, spoken order updates and named controls. [axe](https://github.com/dequelabs/axe-core) checks the web apps' pages in several languages.
 
 ## Screens
 
@@ -160,6 +169,8 @@ All data in the screenshots is test data.
 Since September 2026 most commits are written with Claude Code and carry a co-author trailer. I do not hide that: `git log` shows it.
 
 What I do: product decisions, architecture, the rules files the agent reads, and review of what it produces. The agent types much of the code; I decide what the code is for and whether it is right.
+
+Each feature starts from a spec I decide: a task page with the goal, the acceptance criteria and a table of decisions. Big features also get a versioned build spec; the one for the City platform reached version 16, with 161 numbered decisions. Then comes a plan, the agent builds it in slices, and reviews check each change against the spec.
 
 Where I overrode the agent:
 
@@ -192,10 +203,11 @@ Links: [LinkedIn](https://www.linkedin.com/in/moatez-mkhinini) and [GitHub](http
 
 ## How these numbers were measured
 
-Tests on 3 December 2026, everything else on 21 November 2026, in the private repositories. Commits are counted up to 3 December 2026.
+Tests, commits and simulator scripts on 22 December 2026, everything else on 21 November 2026 unless a line says otherwise, in the private repositories.
 
-- Commits per year: `git log --format=%ad --date=format:%Y` per repository, summed. Agent-assisted: `git log --since=2026-09-06 --format=%B | grep -c '^Co-Authored-By: Claude'`, summed over the ten repositories (6,105 of 6,311). The chart is the running total per month of the same `git log`.
-- Tests, on each repository's `develop` branch: the API's from `phpunit --list-tests`, with each data set counted (listed, not run that day); the phone apps', the realtime server's and the simulator's from a full Jest or `node --test` run, all passing; the web apps' from `playwright test --list`.
+- Commits: `git log develop` in each of the ten repositories, summed per year. A commit counts as agent-assisted when its message has a `Co-Authored-By: Claude` line (7,070 of 7,296). The chart is the running total per month of the same log.
+- Tests, on each repository's `develop` branch: the API's from `phpunit --list-tests`, with each data set counted (listed, not run that day); the phone apps', the realtime server's and the simulator's from a full Jest or `node --test` run; the web apps' from `playwright test --list`. In that run 5 of the merchant app's 1,186 tests failed: they still expected money rules I changed on 14 December. All others passed.
+- Coverage: PHPUnit with pcov, `node --test --experimental-test-coverage` and `jest --coverage`, 30 November 2026. Mutation figures: Infection, 14 and 15 December 2026. Load run: 2 December 2026.
 - Roles and permissions: `Admin::ROLES` (15), the permission names in the API's `Permission` class (63) and the shop-user roles (5). Shop kinds: `Shop::CATEGORIES` (18) and `SERVICE_CATEGORIES` (8). Admin limits: 124 entries in the platform settings catalogue.
 - Locales: the five `*.json` files in the API's `resources/lang` and the customer app's `src/i18n`.
 - Simulator: scripts counted by loading `scenarios.mjs` and `fraud.mjs` in Node; the town from the zone table in the simulator's README; the smoke run from its `summary.md`. Walks: `ls ghost-infra/emu/walks/*.md | wc -l` (25).
