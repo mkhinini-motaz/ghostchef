@@ -135,12 +135,15 @@ I turned the method into a public Claude Code skill: [simulate](https://github.c
 
 ## Checking money, security and accessibility
 
-- **Money paths.** In December 2026 I had every money path traced through the API, the seven apps and the simulator: what goes in, what is calculated, what is shown. It found real bugs, now fixed with tests: a payout checked what a shop was owed before it locked the shop, and some forms read "12abc" as 12 dinars.
-- **Mutation testing.** [Infection](https://infection.github.io/) breaks the money code on purpose, one small change at a time, to see whether a test notices. It covers 48 files. On the order-pricing file, the share of caught changes went from 77% to 91%.
-- **Coverage.** 89.5% of the API's lines and 99.4% of the realtime server's. The phone apps are at 25 to 39%: their rules are tested much more than their screens.
-- **Fuzzing and scans.** [Schemathesis](https://schemathesis.readthedocs.io/) sends generated requests to every documented endpoint, [OWASP ZAP](https://www.zaproxy.org/) scans the web apps and the API, and [Trivy](https://trivy.dev/) scans each release image. What they found in the code and in my own images was fixed, and each scan is a command that fails on a new finding.
-- **Load.** The release images, under production's memory limits, took 621 orders with 111 open at once. 95% of checkouts answered within 86 ms.
-- **Accessibility.** An audit against RGAA 4.1.2 led to fixes in all seven apps, such as keyboard access to table rows, spoken order updates and named controls. [axe](https://github.com/dequelabs/axe-core) checks the web apps' pages in several languages.
+| Check | What it does | Result |
+|---|---|---|
+| Money audit | Follows every amount through the API, seven apps and the simulator | Real bugs found and fixed, each with a test |
+| [Mutation testing](https://infection.github.io/) | Breaks the money code on purpose to see if a test notices | 48 files; order pricing went from 77% to 91% caught |
+| Coverage | Lines run by the tests | API 89.5%, realtime server 99.4%, phone apps 25 to 39% |
+| [Fuzzing](https://schemathesis.readthedocs.io/) | Sends generated requests to every documented endpoint | Server errors found and fixed |
+| [ZAP](https://www.zaproxy.org/) and [Trivy](https://trivy.dev/) | Scan the web apps, the API and the release images | A new finding fails the command |
+| Load | 621 orders under production's memory limits | 95% of checkouts within 86 ms |
+| Accessibility | Audit against RGAA 4.1.2, plus [axe](https://github.com/dequelabs/axe-core) on the web apps | Fixes in all seven apps |
 
 ## Screens
 
