@@ -18,7 +18,7 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 - **2024 to 2025: pause.** There are no commits in these two years.
 - **Sep 2026: rebuild with a coding agent.** Same product, new foundations, four React Native apps, an admin web app and an infrastructure repo.
 
-![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 7,296 more from 6 September 2026, 7,070 of them with Claude Code, for 8,583 in total by 22 December 2026](media/commits-over-time.svg)
+![Total commits over time: 1,287 by hand from April 2019 to 2023, none in 2024 and 2025, then 7,663 more from 6 September 2026, 7,437 of them with Claude Code, for 8,950 in total by 26 December 2026](media/commits-over-time.svg)
 
 <details>
 <summary>Commits per year as a table</summary>
@@ -31,11 +31,11 @@ Since September 2026 I have been rebuilding it as a delivery platform for restau
 | 2022 | 251 | 0 |
 | 2023 | 359 | 0 |
 | 2024 to 2025 | 0 | 0 |
-| 2026 (6 Sep to 22 Dec) | 226 without the trailer | 7,070 |
+| 2026 (6 Sep to 26 Dec) | 226 without the trailer | 7,437 |
 
 </details>
 
-Totals: about 1,300 commits by hand, 7,296 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
+Totals: about 1,300 commits by hand, 7,663 since 6 September 2026. Counts cover ten repositories, five of them new in 2026 (the 2019 to 2023 rows come from the five older ones). A few early commits in the customer web app are by two other people; the rest are mine.
 
 ## What I own end to end
 
@@ -51,6 +51,7 @@ Four sides use it: customers, shops, riders and the operations team. Each has a 
 
 **Customers**
 - Delivery, collection at the shop or eating in, ordered now or scheduled for a later time.
+- Pre-order days: a shop opens a date, and customers order for it until the cut-off.
 - Dish options with defaults and a price quote before checkout.
 - Group cart: friends join with a code and add their own items, and one person pays for the whole order.
 - Live order tracking, with the rider shown on a map.
@@ -85,7 +86,8 @@ Four sides use it: customers, shops, riders and the operations team. Each has a 
 
 **Across the platform**
 - Every order is paid in cash, by design. Amounts are stored in millimes and the prices in force are stamped on each order.
-- Privacy consent per version of the notice, account deletion, and accessibility checks against RGAA 4.1.2, the French accessibility standard.
+- Privacy consent per version of the notice, account deletion, and scheduled erasure: a blocked account's phone number goes after 24 months.
+- Accessibility checks against RGAA 4.1.2, the French accessibility standard.
 - A local guide called City, built in parts. Each part has a switch per zone that starts off:
   - places, notices, a marketplace, and lost and found;
   - licensed taxi booking, with drivers on a role in the rider app;
@@ -117,6 +119,8 @@ A checker watches every run and writes a report: what broke, response times per 
 - **Checks after the run:** nothing is stuck, every app shows the same status and total, cash and points balances add up, and every refusal message exists in all five languages.
 - **Bugs it found:** a double-tapped checkout placed two orders, a rider's offer showed the customer's phone number, and a race between two jewelry reservations returned a server error. Each now has a test.
 - **Scale:** one smoke run on 21 November 2026 played 70 orders and sent 64,357 API requests in 39 minutes.
+- **Coverage:** on 23 December 2026 the bots completed 1,390 of the API's 1,401 routes and met 1,068 of its 1,186 refusal messages. The rest each have a written reason, and a nightly check fails on a new gap.
+- **A person at the desk:** someone runs one zone for an evening while bots play its customers, shops and riders. A scorecard then lists what was handled on time, late or missed, and the cash.
 - **Emulator walks:** 25 written walks drive the four phone apps on an Android emulator, from order to delivery, with Arabic and large-text passes.
 
 I turned the method into a public Claude Code skill: [simulate](https://github.com/mkhinini-motaz/simulate). It reads a project's routes and roles, writes the rules with their sources, generates the bots, keeps the same database guard, and counts a finding only when a failing test proves it.
@@ -130,8 +134,10 @@ I turned the method into a public Claude Code skill: [simulate](https://github.c
   - ordering in one zone or everywhere, now or on a schedule;
   - each loyalty rule, and the City sections per zone;
   - over 100 limits, such as how long a rider has to accept an offer.
-- **Tests:** 11,069 automated tests: 5,544 in the API, 5,211 across the four React Native apps (1,844 customer, 1,186 merchant, 572 rider, 1,609 admin), 168 for the realtime server, 131 for the simulator and 15 end-to-end tests in the three web apps.
+- **Tests:** 11,688 automated tests: 5,585 in the API, 5,297 across the four React Native apps (1,888 customer, 1,211 merchant, 582 rider, 1,616 admin), 490 browser tests in the three web apps, 168 for the realtime server and 148 for the simulator.
 - **Quality gates:** a pre-push hook runs the secret scan, the dependency audit, the unit tests and PHPStan (with a baseline) on the commit being pushed. A release also builds, scans and tests the container images. All of it runs on my own machine, not on GitHub Actions.
+- **Every test, every night:** at 04:00 all ten suites, the browser tests and the simulator run, and a summary says what failed. New web pages are opened in English and Arabic with no test written for them.
+- **One motion system:** the four phone apps share one set of animation components, the web apps another. The server can reduce or stop motion for one app, platform or build, with no release.
 
 ## Checking money, security and accessibility
 
@@ -142,6 +148,7 @@ I turned the method into a public Claude Code skill: [simulate](https://github.c
 | Coverage | Lines run by the tests | API 89.5%, realtime server 99.4%, phone apps 25 to 39% |
 | [Fuzzing](https://schemathesis.readthedocs.io/) | Sends generated requests to every documented endpoint | Server errors found and fixed |
 | [ZAP](https://www.zaproxy.org/) and [Trivy](https://trivy.dev/) | Scan the web apps, the API and the release images | A new finding fails the command |
+| First load | Weighs each page of the customer web app after a production build | Pages over 380 KB: 30 of 112 before, none after |
 | Load | 621 orders under production's memory limits | 95% of checkouts within 86 ms |
 | Accessibility | Audit against RGAA 4.1.2, plus [axe](https://github.com/dequelabs/axe-core) on the web apps | Fixes in all seven apps |
 
@@ -206,13 +213,15 @@ Links: [LinkedIn](https://www.linkedin.com/in/moatez-mkhinini) and [GitHub](http
 
 ## How these numbers were measured
 
-Tests, commits and simulator scripts on 22 December 2026, everything else on 21 November 2026 unless a line says otherwise, in the private repositories.
+Tests and commits on 26 December 2026, simulator scripts on 22 December, everything else on 21 November 2026 unless a line says otherwise, in the private repositories.
 
-- Commits: `git log develop` in each of the ten repositories, summed per year. A commit counts as agent-assisted when its message has a `Co-Authored-By: Claude` line (7,070 of 7,296). The chart is the running total per month of the same log.
-- Tests, on each repository's `develop` branch: the API's from `phpunit --list-tests`, with each data set counted (listed, not run that day); the phone apps', the realtime server's and the simulator's from a full Jest or `node --test` run; the web apps' from `playwright test --list`. In that run 5 of the merchant app's 1,186 tests failed: they still expected money rules I changed on 14 December. All others passed.
-- Coverage: PHPUnit with pcov, `node --test --experimental-test-coverage` and `jest --coverage`, 30 November 2026. Mutation figures: Infection, 14 and 15 December 2026. Load run: 2 December 2026.
+- Commits: `git log develop` in each of the ten repositories, summed per year. A commit counts as agent-assisted when its message has a `Co-Authored-By: Claude` line (7,437 of 7,663). The chart is the running total per month of the same log.
+- Tests: the totals each suite printed in the nightly run of 26 December 2026 (PHPUnit, with each data set counted; Jest; `node --test`; Playwright). All passed, apart from one skipped API test.
+- Checks: that night, 7 of 416 other check runs failed, such as page weight or dialog buttons. They are not counted as tests.
+- Coverage: PHPUnit with pcov, `node --test --experimental-test-coverage` and `jest --coverage`, 30 November 2026. Mutation figures: Infection, 14 and 15 December 2026. Load run: 2 December 2026. First load: gzip, 24 December 2026.
 - Roles and permissions: `Admin::ROLES` (15), the permission names in the API's `Permission` class (63) and the shop-user roles (5). Shop kinds: `Shop::CATEGORIES` (18) and `SERVICE_CATEGORIES` (8). Admin limits: 124 entries in the platform settings catalogue.
 - Locales: the five `*.json` files in the API's `resources/lang` and the customer app's `src/i18n`.
+- Simulator coverage: the union of four runs on 23 December 2026, two full and two short.
 - Simulator: scripts counted by loading `scenarios.mjs` and `fraud.mjs` in Node; the town from the zone table in the simulator's README; the smoke run from its `summary.md`. Walks: `ls ghost-infra/emu/walks/*.md | wc -l` (25).
 - Restaurant pages: follower counts and the Google rating as the pages showed them on 21 November 2026.
 - Video lengths: `ffprobe`. Orders per day (200+ at peak) and the restaurant dates are my own records, not a command.
