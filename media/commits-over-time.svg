@@ -10,7 +10,7 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 .p1{fill:#4493f8}.p2{fill:#3fb950}.p4{fill:#f0883e}}
 </style>
 <text x="30" y="24" font-size="16" font-weight="600">Total commits over time, ten repositories</text>
-<text x="30" y="44" font-size="12" class="m">Counted to 26 Dec 2026. Each point is the running total at the end of a month.</text>
+<text x="30" y="44" font-size="12" class="m">Counted to 29 Dec 2026. Each point is the running total at the end of a month.</text>
 <line class="grid" x1="70" y1="300.0" x2="830" y2="300.0"/>
 <text x="62" y="304.0" font-size="12" text-anchor="end" class="m">0</text>
 <line class="grid" x1="70" y1="226.66666666666669" x2="830" y2="226.66666666666669"/>
@@ -36,14 +36,14 @@ text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,san
 <text x="781.0" y="320" font-size="13" text-anchor="middle" class="m">2026</text>
 <polyline class="hand" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="70.0,300.0 78.2,299.8 86.3,299.8 94.5,299.8 102.7,299.8 110.9,299.8 119.0,299.8 127.2,299.8 135.4,299.8 143.5,299.8 151.7,299.8 159.9,299.8 168.1,299.5 176.2,298.5 184.4,297.2 192.6,297.2 200.8,297.1 208.9,297.0 217.1,297.0 225.3,297.0 233.4,297.0 241.6,297.0 249.8,296.8 258.0,295.1 266.1,294.8 274.3,294.0 282.5,292.9 290.6,292.0 298.8,291.0 307.0,290.1 315.2,289.3 323.3,289.0 331.5,288.7 339.7,287.6 347.8,287.5 356.0,287.4 364.2,287.4 372.4,287.3 380.5,287.2 388.7,287.0 396.9,286.9 405.1,286.1 413.2,285.2 421.4,284.3 429.6,283.8 437.7,283.0 445.9,282.5 454.1,282.0 462.3,280.7 470.4,279.9 478.6,279.6 486.8,279.2 494.9,278.6 503.1,277.6 511.3,276.8 519.5,276.4 527.6,276.4 535.8,276.4"/>
 <polyline class="pause" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 6" points="535.8,276.4 544.0,276.4 552.2,276.4 560.3,276.4 568.5,276.4 576.7,276.4 584.8,276.4 593.0,276.4 601.2,276.4 609.4,276.4 617.5,276.4 625.7,276.4 633.9,276.4 642.0,276.4 650.2,276.4 658.4,276.4 666.6,276.4 674.7,276.4 682.9,276.4 691.1,276.4 699.2,276.4 707.4,276.4 715.6,276.4 723.8,276.4 731.9,276.4 740.1,276.4 748.3,276.4 756.5,276.4 764.6,276.4 772.8,276.4 781.0,276.4 789.1,276.4 797.3,276.4"/>
-<polyline class="agent" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="797.3,276.4 805.5,252.3 813.7,222.8 821.8,167.1 828.4,135.9"/>
+<polyline class="agent" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="797.3,276.4 805.5,252.3 813.7,222.8 821.8,167.1 829.2,132.7"/>
 <circle class="dh" cx="535.8" cy="276.4" r="5"/>
 <text x="535.8" y="248.4" font-size="14" font-weight="600" text-anchor="middle">1,287 by hand</text>
 <text x="535.8" y="264.4" font-size="12" text-anchor="middle" class="m">April 2019 to 2023</text>
-<circle class="da" cx="828.4" cy="135.9" r="5"/>
-<text x="814.4" y="140.9" font-size="14" font-weight="600" text-anchor="end">8,950 in total</text>
-<text x="794.4" y="206.2" font-size="13" text-anchor="end">+7,663 since 6 Sep 2026,</text>
-<text x="794.4" y="223.2" font-size="13" text-anchor="end">7,437 of them with Claude Code</text>
+<circle class="da" cx="829.2" cy="132.7" r="5"/>
+<text x="815.2" y="137.7" font-size="14" font-weight="600" text-anchor="end">9,124 in total</text>
+<text x="795.2" y="204.6" font-size="13" text-anchor="end">+7,837 since 6 Sep 2026,</text>
+<text x="795.2" y="221.6" font-size="13" text-anchor="end">7,611 of them with Claude Code</text>
 <rect class="p1" x="71.0" y="340" width="260.3" height="10" rx="3"/>
 <text x="201.2" y="368" font-size="13" text-anchor="middle">Built by hand</text>
 <rect class="p2" x="331.3" y="340" width="188.1" height="10" rx="3"/>
